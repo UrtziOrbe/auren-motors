@@ -1,9 +1,15 @@
+import Navbar from './components/Navbar/Navbar';
+import Hero from './sections/Hero/Hero';
+
 function App() {
   return (
-    <main>
-      <h1>AUREN MOTORS</h1>
-      <p>Engineered without compromise.</p>
-    </main>
+    <>
+      <Navbar />
+
+      <main>
+        <Hero />
+      </main>
+    </>
   );
 }
 
