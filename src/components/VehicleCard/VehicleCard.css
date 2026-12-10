@@ -1,0 +1,181 @@
+
+.vehicle-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    background-color: var(--color-surface);
+    border: 1px solid rgb(255 255 255 / 10%);
+    border-radius: 8px;
+    overflow: hidden;
+
+    transition:
+        transform var(--transition-normal),
+        border-color var(--transition-normal);
+}
+
+/* IMAGE */
+
+.vehicle-card__image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+/* CONTENT */
+
+.vehicle-card__content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    padding: 24px;
+}
+
+.vehicle-card__content p,
+.vehicle-card__content h3 {
+    margin: 0;
+}
+
+.vehicle-card__tagline {
+    color: var(--color-accent);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.vehicle-card__content .vehicle-card__title {
+    margin-block: 8px 12px;
+
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.vehicle-card__description {
+    flex-grow: 1;
+
+    color: var(--color-text-muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* SEPARATORS */
+
+.vehicle-card hr {
+    width: 100%;
+    margin-block: 24px;
+
+    border: 0;
+    border-top: 1px solid rgb(255 255 255 / 12%);
+}
+
+/* SPECIFICATIONS */
+
+.vehicle-card__specs {
+    display: flex;
+    gap: 16px;
+}
+
+.vehicle-card__spec {
+    flex: 1;
+    min-width: 0;
+}
+
+.vehicle-card__spec-value {
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.vehicle-card__spec-unit {
+    color: var(--color-text-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* FOOTER */
+
+.vehicle-card__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.vehicle-card__price-label {
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+.vehicle-card__price-value {
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+/* CTA */
+
+.vehicle-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 0;
+
+    color: var(--color-accent);
+    background-color: transparent;
+    border: 0;
+
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: color var(--transition-fast);
+}
+
+.vehicle-card__cta svg {
+    flex-shrink: 0;
+}
+
+.vehicle-card__cta:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+/* HOVER */
+
+@media (hover: hover) and (pointer: fine) {
+    .vehicle-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--color-accent);
+    }
+
+    .vehicle-card__cta:hover {
+        color: var(--color-text);
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .vehicle-card,
+    .vehicle-card__cta {
+        transition: none;
+    }
+
+    .vehicle-card:hover {
+        transform: none;
+    }
+}
