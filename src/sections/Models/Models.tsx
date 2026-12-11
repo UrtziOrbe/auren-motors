@@ -3,7 +3,7 @@ import { vehicles } from "../../data/vehicles.ts";
 import VehicleCard from "../../components/VehicleCard/vehicleCard.tsx";
 import "./Models.css";
 
-export function Models() {
+export default function Models() {
     return (
         <section className="models" id="models">
             <header className="models__header">

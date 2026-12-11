@@ -1,0 +1,98 @@
+.philosophy {
+    max-width: var(--container-max-width);
+    margin-inline: auto;
+
+    padding-inline: var(--container-padding);
+    padding-block: clamp(64px, 8vw, 120px);
+}
+
+.philosophy__main {
+    display: grid;
+    gap: 48px;
+    align-items: center;
+}
+
+.philosophy__main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    
+}
+
+.philosophy__main-content-eyebrow {
+    margin: 0;
+    color: var(--color-accent);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.philosophy__main-content-title {
+    margin: 0;
+    font-size: clamp(36px, 4vw, 64px);
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    
+}
+
+.philosophy__main-content-first-description, .philosophy__main-content-second-description {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-text-muted)
+}
+
+.philosophy__main-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.philosophy hr {
+    margin-block: 48px;
+
+    border: 0;
+    border-top: 1px solid rgba(255,255,255, 0.2);
+}
+
+/* PHILOSOPHY VALUES*/
+
+.philosophy__values {
+    display: grid;
+    justify-content: center;
+    gap: 24px;
+    text-align: center;
+}
+
+.philosophy__value svg {
+    color: var(--color-accent);
+    width: 25px;
+    height: 25px;
+}
+
+.philosophy__value-name {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(20px, 2vw, 28px);
+    font-weight: 500;
+}
+
+.philosophy__value-description {
+    margin: 0;
+    color: var(--color-text-muted)
+}
+
+@media (min-width: 768px) {
+    .philosophy__values {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .philosophy__main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
