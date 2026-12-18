@@ -130,7 +130,7 @@
 }
 
 .hero__cta:hover svg {
-  transform: translate(3px, -3px);
+  transform: translateX(4px);
 }
 
 /* Bottom information */
@@ -151,14 +151,25 @@
 }
 
 .hero__scroll {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    transition: color var(--transition-fast);
 }
 
 .hero__scroll svg {
-  color: var(--color-accent);
+    color: var(--color-accent);
+    transition: transform var(--transition-fast);
 }
+
+.hero__scroll:hover {
+    color: var(--color-accent);
+}
+
+.hero__scroll:hover svg {
+    transform: translateY(4px);
+} 
 
 .hero a:focus-visible {
   outline: 2px solid var(--color-accent);
@@ -243,5 +254,14 @@
   .hero__cta,
   .hero__cta svg {
     transition: none;
+  }
+
+  .hero__scroll svg {
+    transition: none;
+  }
+
+  .hero__cta:hover svg,
+  .hero__scroll:hover svg {
+      transform: none;
   }
 }

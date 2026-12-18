@@ -1,0 +1,214 @@
+
+.model-selection {
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+}
+
+/* Model selection buttons */
+
+.model-selection__buttons {
+    display: grid;
+    gap: 8px;
+}
+
+.model-selection__button {
+    padding: 8px 12px;
+
+    background-color: var(--color-surface);
+    color: var(--color-text);
+
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+
+    cursor: pointer;
+    font: inherit;
+
+    transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.model-selection__button-price {
+    color: var(--color-text-muted);
+}
+
+.model-selection__button--active {
+    background-color: var(--color-background);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+/* Vehicle card */
+
+.model-selection__card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.model-selection__image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.model-selection__content {
+    display: grid;
+    gap: 18px;
+    padding: 24px;
+}
+
+.model-selection__content h3,
+.model-selection__content p {
+    margin: 0;
+}
+
+.model-selection__content hr {
+    border: 0;
+    border-top: 1px solid var(--color-border);
+    width: 100%;
+    margin: 0;
+}
+
+/* Vehicle information */
+
+.model-selection__tagline {
+    text-transform: uppercase;
+    color: var(--color-accent);
+    font-size: 16px;
+}
+
+.model-selection__name {
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 3vw, 48px);
+}
+
+.model-selection__specs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.model-selection__spec,
+.model-selection__price-label {
+    font-size: 18px;
+    color: var(--color-text-muted);
+}
+
+.model-selection__spec span {
+    font-size: 24px;
+    color: var(--color-text);
+}
+
+/* Card footer */
+
+.model-selection__footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.model-selection__price {
+    font-size: 24px;
+    color: var(--color-accent);
+}
+
+.model-selection__confirm-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 24px;
+
+    background-color: var(--color-accent);
+    color: black;
+
+    font: inherit;
+
+    border: 1px solid var(--color-accent);
+    border-radius: 8px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+    background-color var(--transition-normal),
+    border-color var(--transition-normal),
+    color var(--transition-normal);
+}
+
+.model-selection__confirm-button svg {
+    flex-shrink: 0;
+    transition: transform var(--transition-fast);
+}
+
+/* Keyboard accessibility */
+
+.model-selection__button:focus-visible,
+.model-selection__confirm-button:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+/* Hover */
+
+@media (hover: hover) and (pointer: fine) {
+    .model-selection__button:hover {
+        background-color: var(--color-background);
+    }
+
+    .model-selection__confirm-button:hover {
+        background-color: var(--color-background);
+        border-color: var(--color-accent);
+        color: var(--color-accent);
+    }
+
+    .model-selection__confirm-button:hover svg {
+        transform: translateX(4px);
+    }
+}
+
+/* Responsive */
+
+@media (min-width: 768px) {
+    .model-selection__buttons {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .model-selection__card {
+        display: flex;
+    }
+
+    .model-selection__image {
+        width: 60%;
+    }
+
+    .model-selection__content {
+        width: 40%; 
+
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .model-selection__button,
+    .model-selection__confirm-button,
+    .model-selection__confirm-button svg {
+        transition: none;
+    }
+
+    .model-selection__confirm-button:hover svg {
+        transform: none;
+    }
+}

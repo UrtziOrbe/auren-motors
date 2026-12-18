@@ -1,0 +1,205 @@
+.interior-selection {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.interior-selection__preview {
+    margin: 0;
+}
+
+.interior-selection__preview svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 250px;
+}
+
+.interior-selection__caption {
+    margin: 0;
+
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    text-align: center;
+    font-size: clamp(10px, 1vw, 12px);
+    letter-spacing: 3px;
+}
+
+
+/* Options */
+
+.interior-selection__options {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+}
+
+.interior-selection__option {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+
+    width: 100%;
+    min-height: 75px;
+
+    padding: 10px 12px;
+    gap: 12px;
+
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    cursor: pointer;
+
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+
+    transition:
+        transform var(--transition-fast),
+        background-color var(--transition-fast),
+        border-color var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.interior-selection__option:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+.interior-selection__option-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.interior-selection__option-price {
+    color: var(--color-text-muted);
+    font-size: 0.9em;
+}
+
+
+/* Material swatches */
+
+.interior-selection__swatch {
+    position: relative;
+    flex-shrink: 0;
+    overflow: hidden;
+
+    width: 56px;
+    height: 56px;
+
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+
+    transition: border-color var(--transition-fast);
+}
+
+/* Leather stitching */
+
+.interior-selection__swatch::before,
+.interior-selection__swatch::after {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+
+    border-left: 1px dashed var(--color-accent);
+    opacity: 0.7;
+}
+
+.interior-selection__swatch::before {
+    left: 20%;
+}
+
+.interior-selection__swatch::after {
+    right: 20%;
+}
+
+
+/* Alcantara texture */
+
+.interior-selection__swatch--alcantara {
+    background-image:
+        radial-gradient(
+            rgba(255, 255, 255, 0.2) 0.6px,
+            transparent 0.8px
+        ),
+        radial-gradient(
+            rgba(0, 0, 0, 0.3) 0.6px,
+            transparent 0.8px
+        );
+
+    background-size: 4px 4px;
+    background-position: 0 0, 2px 2px;
+}
+
+.interior-selection__swatch--alcantara::before,
+.interior-selection__swatch--alcantara::after {
+    content: none;
+}
+
+
+/* Active button */
+
+.interior-selection__option--active {
+    border-color: var(--color-accent);
+    background-color: var(--color-background);
+    color: var(--color-accent);
+}
+
+.interior-selection__option--active
+.interior-selection__swatch {
+    border-color: var(--color-accent);
+}
+
+
+/* Hover */
+
+@media (hover: hover) and (pointer: fine) {
+    .interior-selection__option:hover {
+        transform: scale(1.02);
+        background-color: var(--color-background);
+    }
+}
+
+
+/* Responsive */
+
+@media (min-width: 600px) {
+    .interior-selection__options {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .interior-selection__option {
+        flex-direction: column;
+        justify-content: center;
+
+        min-height: 165px;
+
+        padding: 8px;
+        gap: 8px;
+    }
+
+    .interior-selection__option-info {
+        align-items: center;
+    }
+
+    .interior-selection__swatch {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .interior-selection__option,
+    .interior-selection__swatch {
+        transition: none;
+    }
+
+    .interior-selection__option:hover {
+        transform: none;
+    }
+}

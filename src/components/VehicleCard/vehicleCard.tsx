@@ -1,6 +1,6 @@
 
 import { type Vehicle } from "../../data/vehicles.ts";
-import { ArrowUpRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import "./VehicleCard.css";
 
 type VehicleCardProps = {
@@ -73,7 +73,7 @@ export default function VehicleCard({ vehicle }: VehicleCardProps) {
                         className="vehicle-card__cta"
                     >
                         Explore model
-                        <ArrowUpRight size={20} aria-hidden="true" />
+                        <ChevronRight size={20} aria-hidden="true" />
                     </button>
                 </div>
             </div>

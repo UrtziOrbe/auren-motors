@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ChevronRight, ChevronDown } from "lucide-react";
 import './Hero.css';
 
 export default function Hero() {
@@ -25,13 +25,13 @@ export default function Hero() {
 
           <a href="#models" className="hero__cta">
             Explore the collection
-            <ArrowUpRight size={20} aria-hidden="true" />
+            <ChevronRight size={20} aria-hidden="true" />
           </a>
         </div>
 
         <div className="hero__bottom">
           <a href="#models" className="hero__scroll">
-            <ArrowDown size={18} aria-hidden="true" />
+            <ChevronDown size={24} aria-hidden="true" />
             <span>Scroll to discover</span>
           </a>
 

@@ -1,0 +1,62 @@
+.progress-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.progress-bar__track {
+    appearance: none;
+    -webkit-appearance: none;
+
+    flex: 1;
+    min-width: 0;
+    height: 6px;
+    border-radius: 999px;
+    border: none;
+    
+    background-color: #333333;
+    overflow: hidden;
+}
+
+/* Chrome, Safari y Edge: fondo */
+
+.progress-bar__track::-webkit-progress-bar {
+    background-color: #333333;
+    border-radius: 999px;
+}
+
+/* Chrome, Safari y Edge: progreso */
+
+.progress-bar__track::-webkit-progress-value {
+    background-color: var(--color-accent);
+    border-radius: 999px;
+    transition: width var(--transition-normal);
+}
+
+/* Firefox: progreso */
+
+.progress-bar__track::-moz-progress-bar {
+    background-color: var(--color-accent);
+    border-radius: 999px;
+}
+
+/* Percentage */
+
+.progress-bar__percentage {
+    min-width: 44px;
+    text-align: right;
+
+    color: var(--color-accent);
+    font-size: 14px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .progress-bar__track::-webkit-progress-value {
+        transition: none;
+    }
+}

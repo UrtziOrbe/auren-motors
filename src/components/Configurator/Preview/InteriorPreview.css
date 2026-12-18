@@ -1,0 +1,16 @@
+.interior-preview__upholstery {
+    transition: fill var(--transition-normal);
+}
+
+.interior-preview__texture {
+    transition: opacity var(--transition-normal);
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .interior-preview__upholstery,
+    .interior-preview__texture {
+        transition: none;
+    }
+}

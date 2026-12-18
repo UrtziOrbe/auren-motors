@@ -1,20 +1,21 @@
-import Navbar from './components/Navbar/Navbar';
-import Hero from './sections/Hero/Hero';
-import Models from './sections/Models/Models';
-import Philosophy from './sections/Philosophy/Philosophy';
+import { Routes, Route } from "react-router";
+import Navbar from "./components/Navbar/Navbar";
+import HomePage from "./pages/HomePage";
+import ConfiguratorPage from "./pages/ConfiguratorPage";
 
 function App() {
-  return (
-    <>
-      <Navbar />
+    return (
+        <>
+            <Navbar />
 
-      <main>
-        <Hero />
-        <Models />
-        <Philosophy />
-      </main>
-    </>
-  );
+            <main>
+                <Routes>
+                    <Route path="/" element={<HomePage />} />
+                    <Route path="/configurator" element={<ConfiguratorPage />} />
+                </Routes>
+            </main>
+        </>
+    );
 }
 
 export default App;

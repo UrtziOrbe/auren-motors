@@ -1,0 +1,228 @@
+.extra-selection {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.extra-selection__description {
+    margin: 0;
+    color: var(--color-text-muted);
+}
+
+
+/* Options */
+
+.extra-selection__options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.extra-selection__option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+    padding: 12px;
+    gap: 12px;
+
+    background-color: var(--color-surface);
+    color: var(--color-text);
+
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+
+    transition:
+        background-color var(--transition-fast),
+        border-color var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.extra-selection__option-content {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    gap: 12px;
+}
+
+
+/* Images */
+
+.extra-selection__option-content img {
+    display: block;
+
+    width: 80px;
+    aspect-ratio: 1 / 1;
+
+    object-fit: cover;
+    flex-shrink: 0;
+
+    border-radius: 6px;
+}
+
+
+/* Information */
+
+.extra-selection__option-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 4px;
+}
+
+.extra-selection__option-name {
+    font-weight: 500;
+}
+
+.extra-selection__option-description {
+    font-size: 0.85em;
+    color: var(--color-text-muted);
+}
+
+.extra-selection__option-price {
+    font-size: 0.9em;
+    color: var(--color-text-muted);
+}
+
+
+/* Selection indicator */
+
+.extra-selection__option-check {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+
+    width: 22px;
+    height: 22px;
+
+    border: 1px solid var(--color-text-muted);
+    border-radius: 4px;
+
+    transition:
+        background-color var(--transition-fast),
+        border-color var(--transition-fast);
+}
+
+
+/* Active option */
+
+.extra-selection__option--active {
+    background-color: var(--color-background);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.extra-selection__option--active
+.extra-selection__option-check {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-background);
+}
+
+
+/* Scroll indicator */
+
+.extra-selection__scroll {
+    display: none;
+    margin: 0;
+
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--color-text-muted);
+    font-size: 0.8em;
+}
+
+
+/* Summary */
+
+.extra-selection__summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.extra-selection__summary p {
+    margin: 0;
+}
+
+.extra-selection__summary-total {
+    color: var(--color-text-muted);
+    font-size: 0.9em;
+}
+
+.extra-selection__summary-price {
+    color: var(--color-accent);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* Interactions */
+
+.extra-selection__option:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .extra-selection__option:hover {
+        background-color: var(--color-background);
+    }
+}
+
+
+/* Tablet */
+
+@media (min-width: 600px) {
+    .extra-selection__option-content img {
+        width: 120px;
+        aspect-ratio: 4 / 3;
+    }
+
+    .extra-selection__option-content {
+        gap: 16px;
+    }
+}
+
+
+/* Desktop */
+
+@media (min-width: 1024px) {
+    .extra-selection__options {
+        max-height: 420px;
+        overflow-y: auto;
+
+        padding: 6px;
+        padding-right: 12px;
+
+        scrollbar-width: thin;
+        scrollbar-color:
+            var(--color-accent)
+            var(--color-surface);
+    }
+
+    .extra-selection__scroll {
+        display: flex;
+    }
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .extra-selection__option,
+    .extra-selection__option-check {
+        transition: none;
+    }
+}

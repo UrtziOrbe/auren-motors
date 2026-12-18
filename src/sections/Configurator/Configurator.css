@@ -1,0 +1,276 @@
+.configurator {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: var(--container-max-width);
+
+    gap: 24px;
+
+    padding-inline: var(--container-padding);
+    padding-block: clamp(64px, 8vw, 120px);
+    margin-inline: auto;
+}
+
+/* Header */
+
+.configurator__header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+    text-align: center;
+}
+
+.configurator__header-eyebrow {
+    margin: 0;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.configurator__header-title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(36px, 4vw, 64px);
+    color: var(--color-text);
+}
+
+.configurator__header-description {
+    margin: 0;
+    color: var(--color-text-muted);
+}
+
+.configurator > hr,
+.configurator__body > hr,
+.configurator__content > hr {
+    border: 0;
+    margin: 0;
+}
+
+.configurator > hr,
+.configurator__content > hr {
+    border-top: 1px solid var(--color-border);
+    width: 100%;
+}
+
+/* Configurator body */
+
+.configurator__body {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.configurator__body > hr {
+    display: none;
+}
+
+/* Progress indicators */
+
+.configurator .step-indicator {
+    display: none;
+}
+
+/* Configurator content */
+
+.configurator__content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    flex: 1;
+    min-width: 0;
+}
+
+.configurator__step-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.configurator__step-eyebrow {
+    margin: 0;
+
+    color: var(--color-accent);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.configurator__step-title {
+    margin: 0;
+    font-size: clamp(20px, 2vw, 28px);
+}
+
+/* Configurator footer */
+
+.configurator__footer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.configurator__total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.configurator__total-label {
+    margin: 0;
+    color: var(--color-text-muted);
+}
+
+.configurator__total-price {
+    color: var(--color-accent);
+    font-size: clamp(24px, 2vw, 32px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.configurator__navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.configurator__navigation button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 50px;
+    padding: 12px 24px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font: inherit;
+    cursor: pointer;
+
+    transition:
+        background-color var(--transition-normal),
+        border-color var(--transition-normal),
+        color var(--transition-normal);
+}
+
+.configurator__navigation button svg {
+    flex-shrink: 0;
+    transition: transform var(--transition-fast);
+}
+
+.configurator__next {
+    background-color: var(--color-accent);
+    color: var(--color-background);
+    border-color: var(--color-accent);
+    font-weight: 600;
+}
+
+.configurator__back {
+    background-color: transparent;
+    color: var(--color-text-muted);
+}
+
+/* Hover */
+
+@media (hover: hover) and (pointer: fine) {
+    .configurator__next:hover {
+        background-color: var(--color-background);
+        color: var(--color-accent);
+    }
+
+    .configurator__next:hover svg {
+        transform: translateX(4px);
+    }
+
+    .configurator__back:hover {
+        color: var(--color-accent);
+    }
+
+    .configurator__back:hover svg {
+        transform: translateX(-4px);
+    }
+}
+
+/* Keyboard accessibility */
+
+.configurator__navigation button:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+/* Desktop */
+
+@media (min-width: 1024px) {
+    .configurator__body {
+        flex-direction: row;
+    }
+
+    .configurator .progress-bar {
+        display: none;
+    }
+
+    .configurator .step-indicator {
+        display: block;
+        flex: 1;
+    }
+
+    .configurator__body > hr {
+        display: block;
+        border-left: 1px solid var(--color-border);
+    }
+
+    .configurator__content {
+        flex: 4;
+    }
+
+    .configurator__step-header {
+        flex-direction: column-reverse;
+    }
+
+    .configurator__footer {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 24px;
+    }
+
+    .configurator__total {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .configurator__navigation {
+        flex-direction: row-reverse;
+        gap: 12px;
+    }
+
+    .configurator__next {
+        min-width: 200px;
+    }
+
+    .configurator__back {
+        border-color: var(--color-border);
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .configurator__navigation button,
+    .configurator__navigation button svg {
+        transition: none;
+    }
+
+    .configurator__next:hover svg,
+    .configurator__back:hover svg {
+        transform: none;
+    }
+}

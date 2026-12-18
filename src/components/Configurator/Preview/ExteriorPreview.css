@@ -1,0 +1,29 @@
+.exterior-preview__body {
+    transition: fill var(--transition-normal);
+}
+
+.exterior-preview__rim {
+    animation: rim-reveal var(--transition-fast) both;
+}
+
+@keyframes rim-reveal {
+    from {
+        opacity: 0.4;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .exterior-preview__body {
+        transition: none;
+    }
+
+    .exterior-preview__rim {
+        animation: none;
+    }
+}

@@ -3,7 +3,6 @@
     margin-inline: auto;
 
     padding-inline: var(--container-padding);
-    padding-block: clamp(64px, 8vw, 120px);
 }
 
 .philosophy__main {
@@ -55,7 +54,7 @@
     margin-block: 48px;
 
     border: 0;
-    border-top: 1px solid rgba(255,255,255, 0.2);
+    border-top: 1px solid var(--color-border);
 }
 
 /* PHILOSOPHY VALUES*/

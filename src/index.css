@@ -5,6 +5,7 @@
   --color-text: #f1efe9;
   --color-text-muted: #969696;
   --color-accent: #b5a183;
+  --color-border: rgba(255, 255, 255, 0.2);
 
   /* Typography */
   --font-heading: "Space Grotesk Variable", sans-serif;
