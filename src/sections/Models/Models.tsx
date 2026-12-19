@@ -1,6 +1,6 @@
 
 import { vehicles } from "../../data/vehicles.ts";
-import VehicleCard from "../../components/VehicleCard/vehicleCard.tsx";
+import VehicleCard from "../../components/VehicleCard/VehicleCard.tsx";
 import "./Models.css";
 
 import useReveal from "../../hooks/useReveal.ts";
