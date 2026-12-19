@@ -44,9 +44,9 @@ export default function ConfigurationSummary({
 
                 <figcaption className="configuration-summary__caption">
 
-                    <h4 className="configuration-summary__model">
+                    <h3 className="configuration-summary__model">
                         {model.name}
-                    </h4>
+                    </h3>
 
                     <span>Your personal configuration</span>
 
@@ -93,9 +93,9 @@ export default function ConfigurationSummary({
 
             <div className="configuration-summary__details">
 
-                <h4 className="configuration-summary__title">
+                <h3 className="configuration-summary__title">
                     Configuration details
-                </h4>
+                </h3>
 
                 <dl className="configuration-summary__list">
 
@@ -227,7 +227,7 @@ export default function ConfigurationSummary({
 
                     <div className="configuration-summary__extras-header">
 
-                        <h5>Optional equipment</h5>
+                        <h4>Optional equipment</h4>
 
                         <span className="configuration-summary__label">
                             {selectedExtras.length} selected
@@ -278,9 +278,9 @@ export default function ConfigurationSummary({
 
             <div className="configuration-summary__contact">
 
-                <h4 className="configuration-summary__title">
+                <h3 className="configuration-summary__title">
                     Your AUREN awaits.
-                </h4>
+                </h3>
 
                 <p>
                     Take the next step towards ownership.

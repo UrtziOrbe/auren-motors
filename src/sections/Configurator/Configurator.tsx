@@ -44,7 +44,7 @@ type VehicleBuild = {
 };
 
 export default function Configurator() {
-    const [searchParams] = useSearchParams();
+    const [searchParams, setSearchParams] = useSearchParams();
 
     const requestedModelId = searchParams.get("model");
 
@@ -137,6 +137,14 @@ export default function Configurator() {
             ...prev,
             modelId: id
         }));
+
+        if (searchParams.get("model") !== id) {
+            const params = new URLSearchParams(searchParams);
+
+            params.set("model", id);
+
+            setSearchParams(params, { replace: true });
+        }
     }
 
     function handleColorChange(id: string) {
@@ -194,11 +202,16 @@ export default function Configurator() {
         setIsContactOpen(false)
     }
 
-    useEffect(()=> {
-
-        localStorage.setItem("auren-configuration", JSON.stringify(configuration))
-
-    }, [configuration])
+    useEffect(() => {
+        try {
+            localStorage.setItem(
+                "auren-configuration",
+                JSON.stringify(configuration)
+            );
+        } catch {
+            // Keep the configurator functional if storage is unavailable.
+        }
+    }, [configuration]);
 
     return (
         <section id="configurator" className="configurator">
@@ -207,9 +220,9 @@ export default function Configurator() {
                     The configurator
                 </p>
 
-                <h2 className="configurator__header-title">
+                <h1 className="configurator__header-title">
                     Make it yours.
-                </h2>
+                </h1>
 
                 <p className="configurator__header-description">
                     Create an AUREN that reflects your individuality.
@@ -236,9 +249,9 @@ export default function Configurator() {
                             </p>
                         )}
 
-                        <h3 className="configurator__step-title">
+                        <h2 className="configurator__step-title">
                             {stepTitles[currentStep]}
-                        </h3>
+                        </h2>
                     </div>
 
                     {isConfigurationStarted && (

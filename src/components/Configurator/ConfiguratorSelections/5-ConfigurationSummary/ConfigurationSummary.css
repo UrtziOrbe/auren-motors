@@ -196,7 +196,7 @@
     gap: 8px;
 }
 
-.configuration-summary__extras-header h5 {
+.configuration-summary__extras-header h4 {
     margin: 0;
     font-size: 1em;
     font-weight: 500;

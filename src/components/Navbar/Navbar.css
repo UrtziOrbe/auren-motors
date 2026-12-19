@@ -76,6 +76,11 @@
         color var(--transition-normal);
 }
 
+.navbar__cta--active {
+    background-color: var(--color-accent);
+    color: var(--color-background);
+}
+
 .navbar__cta svg {
     flex-shrink: 0;
     transition: transform var(--transition-fast);
