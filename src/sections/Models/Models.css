@@ -56,6 +56,7 @@
     align-items: stretch;
 }
 
+
 /* TABLET */
 
 @media (min-width: 768px) {
@@ -69,5 +70,21 @@
 @media (min-width: 1200px) {
     .models__vehicle-cards {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .models__vehicle-cards > :nth-child(2) {
+        transition-delay: 100ms;
+        transition-timing-function: ease-in;
+    }
+
+    .models__vehicle-cards > :nth-child(3) {
+        transition-delay: 200ms;
+        transition-timing-function: ease-in;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .models__vehicle-cards {
+        transition: none;
     }
 }

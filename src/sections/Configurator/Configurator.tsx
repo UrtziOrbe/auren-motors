@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router";
 import "./Configurator.css";
 
 import { ChevronRight, ChevronLeft } from "lucide-react";
@@ -43,15 +44,55 @@ type VehicleBuild = {
 };
 
 export default function Configurator() {
-    const [currentStep, setCurrentStep] = useState(0);
+    const [searchParams] = useSearchParams();
+
+    const requestedModelId = searchParams.get("model");
+
+    const requestedModel = vehicles.find(
+        vehicle => vehicle.id === requestedModelId
+    );
+    const [currentStep, setCurrentStep] = useState(requestedModel ? 1 : 0);
     const [isContactOpen, setIsContactOpen] = useState(false);
 
-    const [configuration, setConfiguration] = useState<VehicleBuild>({
-        modelId: "auren-gt",
-        colorId: "obsidian-black",
-        wheelId: "sport",
-        interiorId: "black-leather",
-        extraIds: []
+    const [configuration, setConfiguration] = useState<VehicleBuild>(() => {
+        const defaultConfiguration: VehicleBuild = {
+            modelId: requestedModel?.id ?? "auren-gt",
+            colorId: "obsidian-black",
+            wheelId: "sport",
+            interiorId: "black-leather",
+            extraIds: []
+        };
+
+        try {
+            const saved = localStorage.getItem("auren-configuration");
+
+            if (!saved) return defaultConfiguration;
+
+            const parsed = JSON.parse(saved);
+
+            return {
+                modelId: requestedModel?.id ??
+                    (vehicles.find(v => v.id === parsed.modelId)?.id
+                        ?? defaultConfiguration.modelId),
+
+                colorId: colors.find(c => c.id === parsed.colorId)?.id
+                    ?? defaultConfiguration.colorId,
+
+                wheelId: wheels.find(w => w.id === parsed.wheelId)?.id
+                    ?? defaultConfiguration.wheelId,
+
+                interiorId: interiors.find(i => i.id === parsed.interiorId)?.id
+                    ?? defaultConfiguration.interiorId,
+
+                extraIds: Array.isArray(parsed.extraIds)
+                    ? extras
+                        .filter(extra => parsed.extraIds.includes(extra.id))
+                        .map(extra => extra.id)
+                    : []
+            };
+        } catch {
+            return defaultConfiguration;
+        }
     });
 
     const isConfigurationStarted = currentStep > 0;
@@ -153,6 +194,12 @@ export default function Configurator() {
         setIsContactOpen(false)
     }
 
+    useEffect(()=> {
+
+        localStorage.setItem("auren-configuration", JSON.stringify(configuration))
+
+    }, [configuration])
+
     return (
         <section id="configurator" className="configurator">
             <header className="configurator__header">
@@ -197,58 +244,61 @@ export default function Configurator() {
                     {isConfigurationStarted && (
                         <ProgressBar currentStep={currentStep} />
                     )}
+                    <div key={currentStep} className="configurator__step-content">
+                        {(() => {
+                            switch (currentStep) {
+                                case 0:
+                                    return (
+                                        <ModelSelection
+                                            onNext={handleNext}
+                                            model={model}
+                                            onModelChange={handleModelChange}
+                                        />
+                                    );
 
-                    {(() => {
-                        switch (currentStep) {
-                            case 0:
-                                return (
-                                    <ModelSelection
-                                        onNext={handleNext}
-                                        model={model}
-                                        onModelChange={handleModelChange}
-                                    />
-                                );
+                                case 1:
+                                    return (
+                                        <ExteriorSelection
+                                            color={color}
+                                            wheel={wheel}
+                                            modelId={model.id}
+                                            onColorChange={handleColorChange}
+                                        />
+                                    );
 
-                            case 1:
-                                return (
-                                    <ExteriorSelection
-                                        color={color}
-                                        wheel={wheel}
-                                        onColorChange={handleColorChange}
-                                    />
-                                );
+                                case 2:
+                                    return (
+                                        <WheelSelection
+                                            color={color}
+                                            wheel={wheel}
+                                            modelId={model.id}
+                                            onWheelChange={handleWheelChange}
+                                        />
+                                    );
 
-                            case 2:
-                                return (
-                                    <WheelSelection
-                                        color={color}
-                                        wheel={wheel}
-                                        onWheelChange={handleWheelChange}
-                                    />
-                                );
+                                case 3:
+                                    return (
+                                        <InteriorSelection 
+                                            interior={interior}
+                                            onInteriorChange={handleInteriorChange}
+                                        />
+                                    );
 
-                            case 3:
-                                return (
-                                    <InteriorSelection 
-                                        interior={interior}
-                                        onInteriorChange={handleInteriorChange}
-                                    />
-                                );
+                                case 4:
+                                    return (
+                                        <ExtraSelection
+                                            selectedExtras={selectedExtras}
+                                            onExtraToggle={handleExtraToggle}
+                                        />
+                                    );
 
-                            case 4:
-                                return (
-                                    <ExtraSelection
-                                        selectedExtras={selectedExtras}
-                                        onExtraToggle={handleExtraToggle}
-                                    />
-                                );
-
-                            case 5:
-                                return (
-                                    <ConfigurationSummary model={model} color={color} wheel={wheel} interior={interior} selectedExtras={selectedExtras}/>
-                                );
-                        }
-                    })()}
+                                case 5:
+                                    return (
+                                        <ConfigurationSummary model={model} color={color} wheel={wheel} interior={interior} selectedExtras={selectedExtras}/>
+                                    );
+                            }
+                        })()}
+                    </div>
 
                     {isConfigurationStarted && (
                         <>

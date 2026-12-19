@@ -3,6 +3,7 @@
     margin-inline: auto;
 
     padding-inline: var(--container-padding);
+    padding-block: 64px;
 }
 
 .philosophy__main {
@@ -88,10 +89,18 @@
     .philosophy__values {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+
+    .philosophy__main-image {
+        aspect-ratio: 4 / 3;
+    }
 }
 
 @media (min-width: 1024px) {
     .philosophy__main {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .philosophy__main-image {
+        aspect-ratio: 3 / 4;
     }
 }

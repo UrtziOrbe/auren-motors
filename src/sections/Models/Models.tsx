@@ -3,10 +3,14 @@ import { vehicles } from "../../data/vehicles.ts";
 import VehicleCard from "../../components/VehicleCard/vehicleCard.tsx";
 import "./Models.css";
 
+import useReveal from "../../hooks/useReveal.ts";
+
 export default function Models() {
+    const headerRef = useReveal<HTMLElement>()
+
     return (
-        <section className="models" id="models">
-            <header className="models__header">
+        <section className="models" id="models" tabIndex={-1}>
+            <header ref={headerRef} className="models__header reveal">
                 <p className="models__eyebrow">
                     The collection
                 </p>

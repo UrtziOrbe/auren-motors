@@ -1,0 +1,114 @@
+.configuration-cta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    min-height: 450px;
+    
+    padding-inline: var(--container-padding);
+    padding-block: 64px;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.6),
+            rgba(0, 0, 0, 0.7)
+        ),
+        url("../../assets/images/configuration-CTA.webp");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.configuration-cta__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    max-width: 640px;
+
+    gap: 16px;
+
+    text-align: center;
+}
+
+.configuration-cta__eyebrow {
+    margin: 0;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.configuration-cta__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(36px, 4vw, 64px);
+    color: var(--color-text);
+}
+
+.configuration-cta__description {
+    margin: 0;
+    color: var(--color-text);
+}
+
+.configuration-cta__button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    width: fit-content;
+    min-height: 50px;
+    padding: 10px 24px;
+
+    text-decoration: none;
+    background-color: var(--color-accent);
+    color: black;
+
+    font: inherit;
+
+    border: 1px solid var(--color-accent);
+    border-radius: 8px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+    background-color var(--transition-normal),
+    border-color var(--transition-normal),
+    color var(--transition-normal);
+}
+
+.configuration-cta__button svg {
+    flex-shrink: 0;
+    transition: transform var(--transition-fast);
+}
+
+.configuration-cta__button:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .configuration-cta__button:hover {
+        background-color: var(--color-background);
+        color: var(--color-accent);
+    }
+
+    .configuration-cta__button:hover svg {
+        transform: translateX(4px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .configuration-cta__button,
+    .configuration-cta__button svg {
+        transition: none;
+    }
+
+    .configuration-cta__button:hover svg {
+        transform: none;
+    }
+}

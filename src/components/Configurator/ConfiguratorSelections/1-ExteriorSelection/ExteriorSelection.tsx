@@ -11,12 +11,14 @@ import "./ExteriorSelection.css";
 type ExteriorSelectionProps = {
     color: ColorOption;
     wheel: WheelOption;
+    modelId: string;
     onColorChange: (id: string) => void;
 };
 
 export default function ExteriorSelection({
     color,
     wheel,
+    modelId,
     onColorChange
 }: ExteriorSelectionProps) {
 
@@ -27,6 +29,7 @@ export default function ExteriorSelection({
                 <ExteriorPreview
                     bodyColor={color.hex}
                     wheelId={wheel.id}
+                    modelId={modelId}
                 />
 
                 <figcaption className="exterior-selection__caption">

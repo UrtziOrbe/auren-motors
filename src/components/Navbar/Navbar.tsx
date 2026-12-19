@@ -1,11 +1,11 @@
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, X } from "lucide-react";
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 import "./Navbar.css";
 
 const navLinks = [
-    { label: "Models", href: "#models" },
-    { label: "Philosophy", href: "#philosophy" },
+    { label: "Models", to: "/#models" },
+    { label: "Philosophy", to: "/#philosophy" }
 ];
 
 export default function Navbar() {
@@ -14,7 +14,7 @@ export default function Navbar() {
     const closeMenu = () => setIsMenuOpen(false);
 
     return (
-        <header className="navbar" id="top">
+        <header className="navbar" id="top" tabIndex={-1}>
             <div className="navbar__container">
                 <Link
                     to="/"
@@ -35,7 +35,22 @@ export default function Navbar() {
                     {isMenuOpen ? "Close" : "Menu"}
 
                     <span aria-hidden="true">
-                        {isMenuOpen ? "✕" : "☰"}
+                        {isMenuOpen ? (
+                            <X size={20} strokeWidth={1.5} aria-hidden="true" />
+                        ) : (
+                            <svg
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.5"
+                                strokeLinecap="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M3 8 H21 M12 16 H21" />
+                            </svg>
+                        )}
                     </span>
                 </button>
 
@@ -48,22 +63,24 @@ export default function Navbar() {
                 >
                     <ul className="navbar__links">
                         {navLinks.map(link => (
-                            <li key={link.href}>
-                                <Link to={`/${link.href}`} onClick={closeMenu}>
+                            <li key={link.to}>
+                                <Link to={link.to} onClick={closeMenu}>
                                     {link.label}
                                 </Link>
                             </li>
                         ))}
                     </ul>
 
-                    <Link
+                    <NavLink
                         to="/configurator"
-                        className="navbar__cta"
+                        className={({ isActive }) =>
+                            `navbar__cta ${isActive ? "navbar__cta--active" : ""}`
+                        }
                         onClick={closeMenu}
                     >
                         Configure
                         <ChevronRight size={20} aria-hidden="true" />
-                    </Link>
+                    </NavLink>
                 </nav>
             </div>
         </header>

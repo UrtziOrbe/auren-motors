@@ -100,14 +100,16 @@
     padding: 12px 0;
     background: none;
     border: none;
+    line-height: 1;
     color: var(--color-text);
 
     cursor: pointer;
 }
 
-.navbar__toggle span {
+.navbar__toggle svg {
+    display: block;
     color: var(--color-accent);
-    font-size: 20px;
+    flex-shrink: 0;
 }
 
 /* Keyboard accessibility */

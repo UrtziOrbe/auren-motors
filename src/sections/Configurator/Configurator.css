@@ -77,6 +77,22 @@
 
 /* Configurator content */
 
+@keyframes step-enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.configurator__step-content {
+    animation: step-enter 200ms ease-out;
+}
+
 .configurator__content {
     display: flex;
     flex-direction: column;
@@ -104,6 +120,7 @@
     margin: 0;
     font-size: clamp(20px, 2vw, 28px);
 }
+
 
 /* Configurator footer */
 
@@ -264,6 +281,10 @@
 /* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
+    .configurator__step-content {
+        animation: none;
+    }
+
     .configurator__navigation button,
     .configurator__navigation button svg {
         transition: none;

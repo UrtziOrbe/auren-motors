@@ -1,6 +1,6 @@
-import aurenGT from "../assets/images/auren-gt-card.png";
-import aurenRS from "../assets/images/auren-rs-card.png";
-import aurenEON from "../assets/images/auren-eon-card.png";
+import aurenGT from "../assets/images/auren-gt-card.webp";
+import aurenRS from "../assets/images/auren-rs-card.webp";
+import aurenEON from "../assets/images/auren-eon-card.webp";
 
 export type Vehicle = {
     id: string,

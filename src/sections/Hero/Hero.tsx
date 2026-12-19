@@ -1,10 +1,19 @@
 import { ChevronRight, ChevronDown } from "lucide-react";
+import heroImage from "../../assets/images/auren-gt-hero.webp";
+import { Link } from "react-router";
 import './Hero.css';
 
 export default function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <div className="hero__background" aria-hidden="true" />
+      <div className="hero__background" aria-hidden="true">
+        <img
+          src={heroImage}
+          alt=""
+          fetchPriority="high"
+          className="hero__background-image"
+        />
+      </div>
 
       <div className="hero__container">
         <div className="hero__content">
@@ -30,10 +39,14 @@ export default function Hero() {
         </div>
 
         <div className="hero__bottom">
-          <a href="#models" className="hero__scroll">
+          <Link
+            to="/#models"
+            className="hero__scroll"
+            aria-label="Scroll to discover"
+          >
             <ChevronDown size={24} aria-hidden="true" />
             <span>Scroll to discover</span>
-          </a>
+          </Link>
 
           <span className="hero__model">
             01 / AUREN GT

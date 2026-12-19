@@ -1,0 +1,89 @@
+.not-found {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 60svh;
+    padding-inline: var(--container-padding);
+    padding-block: 48px;
+    gap: 16px;
+
+    text-align: center;
+}
+
+.not-found__number {
+    color: var(--color-accent);
+    font-family: var(--font-heading);
+    font-size: clamp(80px, 12vw, 160px);
+    font-weight: 600;
+    line-height: 1;
+}
+
+.not-found__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 4vw, 56px);
+}
+
+.not-found__description {
+    margin: 0;
+    color: var(--color-text-muted);
+}
+
+.not-found__button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    width: fit-content;
+    min-height: 50px;
+    padding: 10px 24px;
+
+    background-color: var(--color-accent);
+    color: var(--color-background);
+
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+
+    border: 1px solid var(--color-accent);
+    border-radius: 8px;
+
+    transition:
+        background-color var(--transition-normal),
+        color var(--transition-normal);
+}
+
+.not-found__button svg {
+    flex-shrink: 0;
+    transition: transform var(--transition-fast);
+}
+
+.not-found__button:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .not-found__button:hover {
+        background-color: var(--color-background);
+        color: var(--color-accent);
+    }
+
+    .not-found__button:hover svg {
+        transform: translateX(4px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .not-found__button,
+    .not-found__button svg {
+        transition: none;
+    }
+
+    .not-found__button:hover svg {
+        transform: none;
+    }
+}

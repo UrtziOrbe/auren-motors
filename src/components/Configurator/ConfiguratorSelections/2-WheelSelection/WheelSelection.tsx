@@ -12,12 +12,14 @@ import "./WheelSelection.css";
 type WheelSelectionProps = {
     color: ColorOption;
     wheel: WheelOption;
+    modelId: string;
     onWheelChange: (id: string) => void;
 };
 
 export default function WheelSelection({
     color,
     wheel,
+    modelId,
     onWheelChange
 }: WheelSelectionProps) {
 
@@ -28,6 +30,7 @@ export default function WheelSelection({
                 <ExteriorPreview
                     bodyColor={color.hex}
                     wheelId={wheel.id}
+                    modelId={modelId}
                 />
 
                 <figcaption className="wheel-selection__caption">

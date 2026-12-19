@@ -39,6 +39,7 @@ export default function ConfigurationSummary({
                 <ExteriorPreview
                     bodyColor={color.hex}
                     wheelId={wheel.id}
+                    modelId={model.id}
                 />
 
                 <figcaption className="configuration-summary__caption">

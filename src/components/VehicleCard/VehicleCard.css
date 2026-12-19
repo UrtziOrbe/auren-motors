@@ -2,7 +2,9 @@
 .vehicle-card {
     display: flex;
     flex-direction: column;
+
     min-width: 0;
+    height: 100%;
 
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
