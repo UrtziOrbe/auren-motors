@@ -1,31 +1,37 @@
 # AUREN Motors
 
-An interactive premium automotive website and vehicle
-configurator built with React, TypeScript and Vite.
+A premium automotive website and interactive vehicle configurator
+built with React, TypeScript and Vite.
+
+**[Live Demo](https://auren-motors-three.vercel.app/)**
 
 ## Overview
 
-AUREN Motors is a fictional automotive brand combining
-a premium digital experience with a fully interactive
-vehicle configurator.
+AUREN Motors is a fictional luxury automotive brand designed to
+deliver a cohesive digital experience, from discovering vehicles
+to creating a personalised configuration.
 
-The project explores how responsive design, component-based
-architecture and client-side state management can work
-together to create a cohesive automotive experience.
+This frontend portfolio project combines responsive design,
+interactive SVG rendering, client-side state management,
+accessibility and performance optimisation within a modular
+React architecture.
 
 ## Features
 
-### Automotive website
+### Automotive Website
 
 - Responsive, mobile-first layouts.
-- Premium visual identity and typography.
+- Consistent premium visual identity and typography.
+- Cinematic hero carousel with smooth crossfade transitions.
+- Automatic playback with manual slide selection.
+- Animated progress indicators and playback controls.
 - Interactive vehicle collection.
-- Scroll-based entrance animations.
-- Accessible navigation and keyboard interactions.
+- Scroll-triggered entrance animations using Intersection Observer.
+- Keyboard navigation and reduced-motion support.
 
-### Interactive configurator
+### Interactive Vehicle Configurator
 
-A six-step configuration experience:
+A complete six-step vehicle configuration experience:
 
 1. Model selection
 2. Exterior colour
@@ -36,8 +42,9 @@ A six-step configuration experience:
 
 The configurator includes:
 
-- Three distinct vehicle models.
+- Three distinct vehicle models: AUREN GT, AUREN RS and AUREN EON.
 - Dynamic SVG exterior, wheel and interior previews.
+- Model-specific exterior geometries.
 - Real-time pricing calculations.
 - Persistent configuration using localStorage.
 - Direct model selection through URL search parameters.
@@ -45,78 +52,136 @@ The configurator includes:
 
 ## Technical Decisions
 
-### Component architecture
+### Component Architecture
 
-The application separates pages, sections, reusable
-components, configuration data and custom hooks to
-improve maintainability.
+The application separates pages, sections, reusable components,
+configuration data and custom hooks.
 
-### State management
+This structure keeps responsibilities clear, reduces duplicated
+logic and improves maintainability.
 
-The configuration is managed through React state.
-Vehicle details, selected equipment and pricing are
-derived from the current configuration.
+### State Management
 
-### Dynamic SVG rendering
+Application state is managed using React hooks.
 
-Vehicle previews are rendered using reusable SVG
-components, allowing exterior geometry, colours and
-wheel designs to change dynamically without requiring
-a separate image for every possible combination.
+Selected vehicle options, configuration details and total pricing
+are derived from the current configuration rather than maintained
+as independent, duplicated state.
 
-### Routing and persistence
+### Dynamic SVG Rendering
 
-React Router handles client-side navigation, URL-based
-model selection and custom 404 pages.
+Reusable SVG components allow vehicle geometries, exterior colours,
+wheel designs and interior finishes to change dynamically without
+requiring a separate image for every possible configuration.
 
-Configuration data is persisted locally and validated
-when restored.
+### Cinematic Carousel
 
-### Performance
+The hero carousel uses layered images, CSS animations and React
+state to provide smooth visual transitions.
 
-- WebP image optimization.
+Additional images are loaded on demand, and the current image
+remains visible until the requested image has loaded.
+
+Playback can be controlled manually and respects reduced-motion
+preferences and document visibility.
+
+### Routing and Persistence
+
+React Router handles client-side navigation, URL-based model
+selection and fallback routes with a custom 404 page.
+
+A dedicated scroll manager handles navigation between pages
+and section anchors.
+
+Vehicle configurations are persisted using localStorage and
+validated when restored.
+
+### Performance Optimisation
+
+- WebP image compression.
 - Lazy loading of non-critical images.
 - Hero image preloading and fetch priority.
+- On-demand carousel image loading.
 - Route-based code splitting with React.lazy and Suspense.
+- Viewport-triggered animations using Intersection Observer.
 
 ### Accessibility
 
-- Semantic HTML.
-- Keyboard navigation and visible focus indicators.
-- Native dialog-based contact form.
+- Semantic HTML and meaningful document structure.
+- Keyboard-accessible interactive controls.
+- Visible focus indicators.
+- Accessible navigation and form controls.
+- Native HTML dialog for the contact form.
+- Carousel playback controls.
 - Reduced-motion support.
-- Accessible form controls and navigation.
+
+## Performance
+
+Lighthouse mobile audit of the production deployment,
+using an emulated Moto G Power, Slow 4G throttling and
+reduced motion.
+
+| Category | Score |
+| --- | ---: |
+| Performance | 99 |
+| Accessibility | 100 |
+| Best Practices | 100 |
+| SEO | 100 |
+
+| Metric | Result |
+| --- | ---: |
+| First Contentful Paint | 0.8 s |
+| Largest Contentful Paint | 2.0 s |
+| Total Blocking Time | 0 ms |
+| Cumulative Layout Shift | 0 |
+| Speed Index | 0.8 s |
+
+Lighthouse results may vary depending on network conditions,
+device characteristics and animation timing. An audit with
+standard animations enabled returned an accessibility score of 96.
 
 ## Tech Stack
 
 | Technology | Purpose |
 | --- | --- |
 | React | Component-based user interface |
-| TypeScript | Type safety |
-| Vite | Development and build tooling |
-| React Router | Client-side navigation |
-| CSS3 | Responsive layouts and animations |
-| SVG | Interactive vehicle visualization |
+| TypeScript | Static type checking |
+| Vite | Development and production build tooling |
+| React Router | Client-side routing |
+| CSS | Responsive layouts, BEM and animations |
+| SVG | Dynamic vehicle visualisation |
 | Lucide React | Interface icons |
+| Intersection Observer | Scroll-triggered animations |
+| localStorage | Client-side configuration persistence |
+| ESLint | Code quality |
+| Git and GitHub | Version control |
+| Vercel | Production deployment |
 
 ## Project Structure
 
 ```text
 src/
-├── assets/
-├── components/
-├── data/
-├── hooks/
-├── pages/
-├── sections/
-├── App.tsx
-├── index.css
-└── main.tsx
+├── assets/       # Images and visual assets
+├── components/   # Reusable UI and configurator components
+├── data/         # Vehicle and configuration data
+├── hooks/        # Reusable React hooks
+├── pages/        # Route-level page components
+├── sections/     # Page sections
+├── App.tsx      # Application structure and routing
+├── index.css    # Global styles and design tokens
+└── main.tsx     # Application entry point
 ```
 
 ## Getting Started
 
-Clone the repository and install dependencies:
+Clone the repository:
+
+```bash
+git clone https://github.com/UrtziOrbe/auren-motors.git
+cd auren-motors
+```
+
+Install dependencies:
 
 ```bash
 npm install
@@ -128,24 +193,37 @@ Start the development server:
 npm run dev
 ```
 
-Check code quality:
+## Available Scripts
 
-```bash
-npm run lint
-```
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run lint` | Check code quality |
+| `npm run build` | Create a production build |
+| `npm run preview` | Preview the production build locally |
 
-Create and preview a production build:
+## Deployment
 
-```bash
-npm run build
-npm run preview
-```
+The application is deployed on Vercel.
+
+Production website:
+https://auren-motors-three.vercel.app/
 
 ## Project Scope
 
 AUREN Motors is an independent frontend portfolio project
 based on a fictional automotive brand.
 
-The vehicle specifications and pricing are conceptual.
-The configuration is stored locally, and the contact
-form simulates a submission without a backend service.
+Vehicle specifications, pricing and visualisations are conceptual.
+The project includes AI-generated automotive imagery.
+
+Configurations are stored locally in the browser.
+The contact form validates user input and simulates a submission.
+No backend service, commercial transaction or actual vehicle
+reservation is provided.
+
+## Author
+
+**Urtzi Orbe**
+
+[GitHub](https://github.com/UrtziOrbe)
