@@ -1,75 +1,151 @@
-# React + TypeScript + Vite
+# AUREN Motors
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive premium automotive website and vehicle
+configurator built with React, TypeScript and Vite.
 
-Currently, two official plugins are available:
+## Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+AUREN Motors is a fictional automotive brand combining
+a premium digital experience with a fully interactive
+vehicle configurator.
 
-## React Compiler
+The project explores how responsive design, component-based
+architecture and client-side state management can work
+together to create a cohesive automotive experience.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+### Automotive website
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Responsive, mobile-first layouts.
+- Premium visual identity and typography.
+- Interactive vehicle collection.
+- Scroll-based entrance animations.
+- Accessible navigation and keyboard interactions.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Interactive configurator
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+A six-step configuration experience:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. Model selection
+2. Exterior colour
+3. Wheels
+4. Interior
+5. Optional equipment
+6. Configuration summary
 
+The configurator includes:
+
+- Three distinct vehicle models.
+- Dynamic SVG exterior, wheel and interior previews.
+- Real-time pricing calculations.
+- Persistent configuration using localStorage.
+- Direct model selection through URL search parameters.
+- Contact form validation and simulated submission.
+
+## Technical Decisions
+
+### Component architecture
+
+The application separates pages, sections, reusable
+components, configuration data and custom hooks to
+improve maintainability.
+
+### State management
+
+The configuration is managed through React state.
+Vehicle details, selected equipment and pricing are
+derived from the current configuration.
+
+### Dynamic SVG rendering
+
+Vehicle previews are rendered using reusable SVG
+components, allowing exterior geometry, colours and
+wheel designs to change dynamically without requiring
+a separate image for every possible combination.
+
+### Routing and persistence
+
+React Router handles client-side navigation, URL-based
+model selection and custom 404 pages.
+
+Configuration data is persisted locally and validated
+when restored.
+
+### Performance
+
+- WebP image optimization.
+- Lazy loading of non-critical images.
+- Hero image preloading and fetch priority.
+- Route-based code splitting with React.lazy and Suspense.
+
+### Accessibility
+
+- Semantic HTML.
+- Keyboard navigation and visible focus indicators.
+- Native dialog-based contact form.
+- Reduced-motion support.
+- Accessible form controls and navigation.
+
+## Tech Stack
+
+| Technology | Purpose |
+| --- | --- |
+| React | Component-based user interface |
+| TypeScript | Type safety |
+| Vite | Development and build tooling |
+| React Router | Client-side navigation |
+| CSS3 | Responsive layouts and animations |
+| SVG | Interactive vehicle visualization |
+| Lucide React | Interface icons |
+
+## Project Structure
+
+```text
+src/
+├── assets/
+├── components/
+├── data/
+├── hooks/
+├── pages/
+├── sections/
+├── App.tsx
+├── index.css
+└── main.tsx
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Clone the repository and install dependencies:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
 ```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Check code quality:
+
+```bash
+npm run lint
+```
+
+Create and preview a production build:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Project Scope
+
+AUREN Motors is an independent frontend portfolio project
+based on a fictional automotive brand.
+
+The vehicle specifications and pricing are conceptual.
+The configuration is stored locally, and the contact
+form simulates a submission without a backend service.
