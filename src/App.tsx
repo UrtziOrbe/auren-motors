@@ -24,7 +24,13 @@ function App() {
                     <Route
                         path="/configurator"
                         element={
-                            <Suspense fallback={<p>Loading configuration...</p>}>
+                            <Suspense
+                                fallback={
+                                    <div className="page-loading" role="status">
+                                        <p>Loading configuration...</p>
+                                    </div>
+                                }
+                            >
                                 <ConfiguratorPage />
                             </Suspense>
                         }
