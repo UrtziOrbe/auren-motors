@@ -16,6 +16,20 @@ interactive SVG rendering, client-side state management,
 accessibility and performance optimisation within a modular
 React architecture.
 
+## Screenshots
+
+### Homepage
+
+![AUREN Motors homepage](docs/screenshots/homepage.webp)
+
+### Model Selection
+
+![Vehicle model selection](docs/screenshots/model-selection.webp)
+
+### Interactive Configurator
+
+![Interactive vehicle configurator](docs/screenshots/configurator.webp)
+
 ## Features
 
 ### Automotive Website
